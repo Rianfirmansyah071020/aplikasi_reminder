@@ -3,6 +3,7 @@ package controller
 import (
 	"bufio"
 	"fmt"
+	"log"
 	"manajemen_message/dto"
 	"manajemen_message/helper"
 	"manajemen_message/middleware"
@@ -91,7 +92,8 @@ func (c *ReminderController) Create(ctx *fiber.Ctx) error {
 
 	batchID, err := c.repo.CreateBatchAndReminders(user.InstansiID, user.UserID, req.TargetMode, contactIDs, tanggalMulai, req.JumlahPengulangan, req.IntervalHari, reminders)
 	if err != nil {
-		return helper.Error(ctx, 500, "Gagal menyimpan reminder")
+		log.Printf("request_id=%v instansi_id=%d user_id=%d gagal menyimpan reminder: %v", ctx.Locals("requestid"), user.InstansiID, user.UserID, err)
+		return helper.Error(ctx, 500, "Gagal menyimpan reminder. Periksa data contact, instansi, dan struktur tabel reminder.")
 	}
 
 	return helper.Success(ctx, 201, "Reminder berhasil dibuat", fiber.Map{

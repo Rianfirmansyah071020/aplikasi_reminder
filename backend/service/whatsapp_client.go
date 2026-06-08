@@ -25,8 +25,7 @@ func (w *WhatsAppClient) SendMessage(no string, message string, name string) (Se
 	form := url.Values{}
 	form.Set("target", no)
 
-	// inject nama pasien/contact ke pesan
-	finalMessage := fmt.Sprintf("👤 %s\n\n%s", name, message)
+	finalMessage := PrepareOutboundMessage(PersonalizeMessage(message, name), "whatsapp", DefaultMessageSafetyPolicy())
 	form.Set("message", finalMessage)
 
 	req, err := http.NewRequest("POST", w.BaseURL, strings.NewReader(form.Encode()))

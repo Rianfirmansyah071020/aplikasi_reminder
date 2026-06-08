@@ -95,10 +95,7 @@ func (t *TelegramClient) SendMessage(chatID string, message string, name string)
 
 	message = strings.TrimSpace(message)
 	name = strings.TrimSpace(name)
-	finalMessage := message
-	if name != "" {
-		finalMessage = fmt.Sprintf("👤 %s\n\n%s", name, message)
-	}
+	finalMessage := PrepareOutboundMessage(PersonalizeMessage(message, name), "telegram", DefaultMessageSafetyPolicy())
 
 	payload := map[string]any{
 		"chat_id": chatID,

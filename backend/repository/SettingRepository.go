@@ -48,6 +48,14 @@ type RuntimeSettings struct {
 	RealtimeManualReconnect        bool
 	RealtimeReconnectMinMs         int
 	RealtimeReconnectMaxMs         int
+	MessageSafeMode                bool
+	MessageMaxChars                int
+	MessageMaxLinks                int
+	MessageMaxRepeatedChar         int
+	MessageAppendOptOutNote        bool
+	MessageOptOutText              string
+	MessageCollapseWhitespace      bool
+	MessageSoftenSpammyLanguage    bool
 }
 
 func DefaultRuntimeSettings() RuntimeSettings {
@@ -88,6 +96,14 @@ func DefaultRuntimeSettings() RuntimeSettings {
 		RealtimeManualReconnect:        true,
 		RealtimeReconnectMinMs:         2000,
 		RealtimeReconnectMaxMs:         60000,
+		MessageSafeMode:                true,
+		MessageMaxChars:                900,
+		MessageMaxLinks:                1,
+		MessageMaxRepeatedChar:         3,
+		MessageAppendOptOutNote:        true,
+		MessageOptOutText:              "Jika pesan ini tidak relevan, balas STOP agar kami dapat meninjau kembali daftar penerima.",
+		MessageCollapseWhitespace:      true,
+		MessageSoftenSpammyLanguage:    true,
 	}
 }
 
@@ -288,6 +304,44 @@ func applyRuntimeSetting(settings *RuntimeSettings, key string, raw sql.NullStri
 			}
 		}
 
+	case "message_policy":
+		var v struct {
+			SafeMode             *bool  `json:"safe_mode"`
+			MaxChars             int    `json:"max_chars"`
+			MaxLinks             *int   `json:"max_links"`
+			MaxRepeatedChar      int    `json:"max_repeated_char"`
+			AppendOptOutNote     *bool  `json:"append_opt_out_note"`
+			OptOutText           string `json:"opt_out_text"`
+			CollapseWhitespace   *bool  `json:"collapse_whitespace"`
+			SoftenSpammyLanguage *bool  `json:"soften_spammy_language"`
+		}
+		if json.Unmarshal([]byte(raw.String), &v) == nil {
+			if v.SafeMode != nil {
+				settings.MessageSafeMode = *v.SafeMode
+			}
+			if v.MaxChars >= 200 && v.MaxChars <= 4000 {
+				settings.MessageMaxChars = v.MaxChars
+			}
+			if v.MaxLinks != nil && *v.MaxLinks >= 0 && *v.MaxLinks <= 5 {
+				settings.MessageMaxLinks = *v.MaxLinks
+			}
+			if v.MaxRepeatedChar >= 2 && v.MaxRepeatedChar <= 10 {
+				settings.MessageMaxRepeatedChar = v.MaxRepeatedChar
+			}
+			if v.AppendOptOutNote != nil {
+				settings.MessageAppendOptOutNote = *v.AppendOptOutNote
+			}
+			if strings.TrimSpace(v.OptOutText) != "" {
+				settings.MessageOptOutText = strings.TrimSpace(v.OptOutText)
+			}
+			if v.CollapseWhitespace != nil {
+				settings.MessageCollapseWhitespace = *v.CollapseWhitespace
+			}
+			if v.SoftenSpammyLanguage != nil {
+				settings.MessageSoftenSpammyLanguage = *v.SoftenSpammyLanguage
+			}
+		}
+
 	case "app_contact":
 		var v struct {
 			WhatsappNumber  string `json:"whatsapp_number"`
@@ -313,7 +367,7 @@ func (r *SettingRepository) GetRuntimeSettingsForInstansi(instansiID int64) Runt
 	query := `
 		SELECT setting_key, CAST(setting_value AS CHAR)
 		FROM app_settings
-		WHERE setting_key IN ('send_window','rate_limit','app_mode','storage','billing_policy','reminder_policy','worker','realtime','app_contact')
+		WHERE setting_key IN ('send_window','rate_limit','app_mode','storage','billing_policy','reminder_policy','worker','realtime','message_policy','app_contact')
 		AND (instansi_id IS NULL OR instansi_id = ?)
 		ORDER BY instansi_id IS NOT NULL ASC
 	`

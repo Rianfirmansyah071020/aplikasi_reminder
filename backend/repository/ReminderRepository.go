@@ -12,6 +12,15 @@ type ReminderRepository struct {
 	db *sql.DB
 }
 
+type reminderContactSnapshot struct {
+	ContactID     int
+	InstansiID    int
+	Name          string
+	Phone         string
+	ChatID        string
+	TokenInstansi string
+}
+
 func NewReminderRepository(db *sql.DB) *ReminderRepository {
 	return &ReminderRepository{db: db}
 }
@@ -134,6 +143,56 @@ func (r *ReminderRepository) ResolveContactIDs(instansiID int64, targetMode stri
 	return result, nil
 }
 
+func (r *ReminderRepository) loadReminderContactSnapshots(tx *sql.Tx, instansiID int64, contactIDs []int) (map[int]reminderContactSnapshot, error) {
+	if len(contactIDs) == 0 {
+		return map[int]reminderContactSnapshot{}, nil
+	}
+
+	args := []interface{}{instansiID}
+	for _, id := range contactIDs {
+		args = append(args, id)
+	}
+
+	query := fmt.Sprintf(`
+		SELECT
+			c.id,
+			c.instansi_id,
+			COALESCE(NULLIF(c.name, ''), 'Bapak/Ibu') AS name,
+			COALESCE(NULLIF(c.phone, ''), '') AS phone,
+			COALESCE(NULLIF(c.chat_id, ''), '0') AS chat_id,
+			COALESCE(NULLIF(i.token_instansi, ''), '0') AS token_instansi
+		FROM contacts c
+		INNER JOIN instansi i ON i.id = c.instansi_id
+		WHERE c.instansi_id = ?
+		AND c.status = 1
+		AND c.id IN (%s)
+	`, placeholders(len(contactIDs)))
+
+	rows, err := tx.Query(query, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	result := make(map[int]reminderContactSnapshot, len(contactIDs))
+	for rows.Next() {
+		var item reminderContactSnapshot
+		if err := rows.Scan(&item.ContactID, &item.InstansiID, &item.Name, &item.Phone, &item.ChatID, &item.TokenInstansi); err != nil {
+			return nil, err
+		}
+		result[item.ContactID] = item
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	if len(result) != len(contactIDs) {
+		return nil, fmt.Errorf("sebagian contact tidak ditemukan, tidak aktif, atau bukan milik instansi login")
+	}
+
+	return result, nil
+}
+
 func (r *ReminderRepository) CreateBatchAndReminders(instansiID int64, createdBy int64, targetMode string, contactIDs []int, scheduleStart time.Time, repeatCount int, intervalDays int, reminders []model.Reminder) (int64, error) {
 	if len(reminders) == 0 {
 		return 0, fmt.Errorf("tidak ada reminder yang bisa dibuat")
@@ -168,6 +227,11 @@ func (r *ReminderRepository) CreateBatchAndReminders(instansiID int64, createdBy
 		return 0, err
 	}
 
+	contactSnapshots, err := r.loadReminderContactSnapshots(tx, instansiID, contactIDs)
+	if err != nil {
+		return 0, err
+	}
+
 	if len(contactIDs) > 0 {
 		stmtBatch, err := tx.Prepare(`INSERT IGNORE INTO reminder_batch_contacts (batch_id, contact_id, created_at) VALUES (?, ?, NOW())`)
 		if err != nil {
@@ -186,12 +250,16 @@ func (r *ReminderRepository) CreateBatchAndReminders(instansiID int64, createdBy
 			batch_id,
 			id_contact,
 			instansi_id,
+			token_instansi,
+			phone,
+			chat_id,
+			name,
 			pesan_reminder,
 			waktu_kirim_reminder,
 			status_reminder,
 			created_at
 		)
-		VALUES (?, ?, ?, ?, ?, ?, NOW())
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())
 	`)
 	if err != nil {
 		return 0, err
@@ -199,7 +267,22 @@ func (r *ReminderRepository) CreateBatchAndReminders(instansiID int64, createdBy
 	defer stmt.Close()
 
 	for _, rm := range reminders {
-		if _, err := stmt.Exec(batchID, rm.IDContact, rm.InstansiID, rm.PesanReminder, rm.WaktuKirimReminder, rm.StatusReminder); err != nil {
+		snapshot, ok := contactSnapshots[rm.IDContact]
+		if !ok {
+			return 0, fmt.Errorf("snapshot contact %d tidak ditemukan", rm.IDContact)
+		}
+		if _, err := stmt.Exec(
+			batchID,
+			rm.IDContact,
+			rm.InstansiID,
+			snapshot.TokenInstansi,
+			snapshot.Phone,
+			snapshot.ChatID,
+			snapshot.Name,
+			rm.PesanReminder,
+			rm.WaktuKirimReminder,
+			rm.StatusReminder,
+		); err != nil {
 			return 0, err
 		}
 	}

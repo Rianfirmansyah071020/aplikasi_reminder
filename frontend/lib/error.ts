@@ -21,19 +21,28 @@ export function getErrorMessage(error: unknown, fallback = "Terjadi kesalahan. S
 
 export function getErrorDetails(error: unknown) {
   const appError = error as AppError;
-  if (!appError?.errors) return "";
-  if (Array.isArray(appError.errors)) {
-    return appError.errors
+  const lines: string[] = [];
+
+  if (appError?.status) lines.push(`HTTP Status: ${appError.status}`);
+  if (appError?.requestId) lines.push(`Request ID: ${appError.requestId}`);
+  if (appError?.path) lines.push(`Path: ${appError.path}`);
+
+  if (Array.isArray(appError?.errors)) {
+    const validationLines = appError.errors
       .map((item: any) => item?.message || item?.field || JSON.stringify(item))
-      .filter(Boolean)
-      .join("\n");
+      .filter(Boolean);
+    lines.push(...validationLines);
+  } else if (typeof appError?.errors === "string") {
+    lines.push(appError.errors);
+  } else if (appError?.errors) {
+    try {
+      lines.push(JSON.stringify(appError.errors));
+    } catch {
+      // ignore non-serializable error payload
+    }
   }
-  if (typeof appError.errors === "string") return appError.errors;
-  try {
-    return JSON.stringify(appError.errors);
-  } catch {
-    return "";
-  }
+
+  return lines.join("\n");
 }
 
 export function notifyError(error: unknown, fallback?: string) {

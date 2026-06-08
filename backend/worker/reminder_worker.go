@@ -103,6 +103,27 @@ func normalizeChannel(appName string) string {
 	return strings.ToLower(strings.TrimSpace(appName))
 }
 
+func messagePolicyFromRuntime(settings repository.RuntimeSettings) service.MessageSafetyPolicy {
+	policy := service.DefaultMessageSafetyPolicy()
+	policy.SafeMode = settings.MessageSafeMode
+	if settings.MessageMaxChars > 0 {
+		policy.MaxChars = settings.MessageMaxChars
+	}
+	if settings.MessageMaxLinks >= 0 {
+		policy.MaxLinks = settings.MessageMaxLinks
+	}
+	if settings.MessageMaxRepeatedChar > 0 {
+		policy.MaxRepeatedChar = settings.MessageMaxRepeatedChar
+	}
+	policy.AppendOptOutNote = settings.MessageAppendOptOutNote
+	if strings.TrimSpace(settings.MessageOptOutText) != "" {
+		policy.OptOutText = settings.MessageOptOutText
+	}
+	policy.CollapseWhitespace = settings.MessageCollapseWhitespace
+	policy.SoftenSpammyLanguage = settings.MessageSoftenSpammyLanguage
+	return policy
+}
+
 func (w *ReminderWorker) saveDeliveryLog(input model.DeliveryLogInput) {
 	if input.Attempt <= 0 {
 		input.Attempt = w.reminderRepo.NextDeliveryAttempt(input.ReminderID, input.Channel)
@@ -256,6 +277,7 @@ func (w *ReminderWorker) Start(ctx context.Context) {
 
 			waLimiter := NewRateLimiter(reminderSettings.WhatsappPerSecond)
 			tgLimiter := NewRateLimiter(reminderSettings.TelegramPerSecond)
+			messagePolicy := messagePolicyFromRuntime(reminderSettings)
 
 			for _, app := range apps {
 				channel := normalizeChannel(app.NamaAplikasi)
@@ -316,8 +338,9 @@ func (w *ReminderWorker) Start(ctx context.Context) {
 					continue
 				}
 
+				outboundMessage := service.PrepareOutboundMessage(service.PersonalizeMessage(reminder.PesanReminder, reminder.Name), channel, messagePolicy)
 				time.Sleep(time.Duration(rng.Intn(1500)+500) * time.Millisecond)
-				result, sendErr, attempts, durationMS := w.sendWithRetry(client, target, reminder.PesanReminder, reminder.Name, maxSendAttempts)
+				result, sendErr, attempts, durationMS := w.sendWithRetry(client, target, outboundMessage, "", maxSendAttempts)
 				code := ""
 				if result.StatusCode > 0 {
 					code = strconv.Itoa(result.StatusCode)
