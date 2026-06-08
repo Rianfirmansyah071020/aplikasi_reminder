@@ -1,0 +1,21 @@
+# build artifacts
+/tmp
+/bin
+*.exe
+*.test
+coverage.out
+
+# local env and secrets
+.env
+.env.*
+!.env.example
+
+# local runtime storage/logs
+/storage
+/logs
+*.log
+
+# editor
+.vscode/
+.idea/
+.DS_Store
