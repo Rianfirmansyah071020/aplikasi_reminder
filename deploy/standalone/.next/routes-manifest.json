@@ -1,0 +1,273 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    },
+    {
+      "source": "/",
+      "destination": "/home",
+      "statusCode": 307,
+      "regex": "^(?!/_next)/(?:/)?$"
+    },
+    {
+      "source": "/dashboard/contact",
+      "destination": "/dashboard/contacts",
+      "statusCode": 307,
+      "regex": "^(?!/_next)/dashboard/contact(?:/)?$"
+    },
+    {
+      "source": "/dashboard/reminder",
+      "destination": "/dashboard/reminders",
+      "statusCode": 307,
+      "regex": "^(?!/_next)/dashboard/reminder(?:/)?$"
+    },
+    {
+      "source": "/dashboard/template_message",
+      "destination": "/dashboard/template-message",
+      "statusCode": 307,
+      "regex": "^(?!/_next)/dashboard/template_message(?:/)?$"
+    },
+    {
+      "source": "/dashboard/jenis_aplikasi",
+      "destination": "/dashboard/jenis-aplikasi",
+      "statusCode": 307,
+      "regex": "^(?!/_next)/dashboard/jenis_aplikasi(?:/)?$"
+    },
+    {
+      "source": "/dashboard/jenis_template",
+      "destination": "/dashboard/jenis-template",
+      "statusCode": 307,
+      "regex": "^(?!/_next)/dashboard/jenis_template(?:/)?$"
+    },
+    {
+      "source": "/dashboard/setting",
+      "destination": "/dashboard/settings",
+      "statusCode": 307,
+      "regex": "^(?!/_next)/dashboard/setting(?:/)?$"
+    }
+  ],
+  "headers": [],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/dashboard",
+      "regex": "^/dashboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard(?:/)?$"
+    },
+    {
+      "page": "/dashboard/access",
+      "regex": "^/dashboard/access(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/access(?:/)?$"
+    },
+    {
+      "page": "/dashboard/akun",
+      "regex": "^/dashboard/akun(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/akun(?:/)?$"
+    },
+    {
+      "page": "/dashboard/audit-logs",
+      "regex": "^/dashboard/audit\\-logs(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/audit\\-logs(?:/)?$"
+    },
+    {
+      "page": "/dashboard/contact",
+      "regex": "^/dashboard/contact(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/contact(?:/)?$"
+    },
+    {
+      "page": "/dashboard/contacts",
+      "regex": "^/dashboard/contacts(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/contacts(?:/)?$"
+    },
+    {
+      "page": "/dashboard/delivery-logs",
+      "regex": "^/dashboard/delivery\\-logs(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/delivery\\-logs(?:/)?$"
+    },
+    {
+      "page": "/dashboard/documentation",
+      "regex": "^/dashboard/documentation(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/documentation(?:/)?$"
+    },
+    {
+      "page": "/dashboard/instansi",
+      "regex": "^/dashboard/instansi(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/instansi(?:/)?$"
+    },
+    {
+      "page": "/dashboard/jenis_aplikasi",
+      "regex": "^/dashboard/jenis_aplikasi(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/jenis_aplikasi(?:/)?$"
+    },
+    {
+      "page": "/dashboard/jenis_template",
+      "regex": "^/dashboard/jenis_template(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/jenis_template(?:/)?$"
+    },
+    {
+      "page": "/dashboard/jenis-aplikasi",
+      "regex": "^/dashboard/jenis\\-aplikasi(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/jenis\\-aplikasi(?:/)?$"
+    },
+    {
+      "page": "/dashboard/jenis-template",
+      "regex": "^/dashboard/jenis\\-template(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/jenis\\-template(?:/)?$"
+    },
+    {
+      "page": "/dashboard/petugas",
+      "regex": "^/dashboard/petugas(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/petugas(?:/)?$"
+    },
+    {
+      "page": "/dashboard/profile",
+      "regex": "^/dashboard/profile(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/profile(?:/)?$"
+    },
+    {
+      "page": "/dashboard/reminder",
+      "regex": "^/dashboard/reminder(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/reminder(?:/)?$"
+    },
+    {
+      "page": "/dashboard/reminders",
+      "regex": "^/dashboard/reminders(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/reminders(?:/)?$"
+    },
+    {
+      "page": "/dashboard/setting",
+      "regex": "^/dashboard/setting(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/setting(?:/)?$"
+    },
+    {
+      "page": "/dashboard/settings",
+      "regex": "^/dashboard/settings(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/settings(?:/)?$"
+    },
+    {
+      "page": "/dashboard/subscription",
+      "regex": "^/dashboard/subscription(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/subscription(?:/)?$"
+    },
+    {
+      "page": "/dashboard/system-status",
+      "regex": "^/dashboard/system\\-status(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/system\\-status(?:/)?$"
+    },
+    {
+      "page": "/dashboard/template_message",
+      "regex": "^/dashboard/template_message(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/template_message(?:/)?$"
+    },
+    {
+      "page": "/dashboard/template-message",
+      "regex": "^/dashboard/template\\-message(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/template\\-message(?:/)?$"
+    },
+    {
+      "page": "/dashboard/template-messages",
+      "regex": "^/dashboard/template\\-messages(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/template\\-messages(?:/)?$"
+    },
+    {
+      "page": "/favicon.ico",
+      "regex": "^/favicon\\.ico(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/favicon\\.ico(?:/)?$"
+    },
+    {
+      "page": "/home",
+      "regex": "^/home(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/home(?:/)?$"
+    },
+    {
+      "page": "/login",
+      "regex": "^/login(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/login(?:/)?$"
+    },
+    {
+      "page": "/subscribe",
+      "regex": "^/subscribe(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/subscribe(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}

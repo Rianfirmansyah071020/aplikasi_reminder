@@ -40,6 +40,7 @@ func (h *AuthController) Login(c *fiber.Ctx) error {
 	c.Cookie(&fiber.Cookie{
 		Name:     "token",
 		Value:    data.Token,
+		Domain:   ".lightmindcreative.my.id",
 		Path:     "/",
 		HTTPOnly: true,
 		Secure:   config.CookieSecure(),
@@ -97,6 +98,7 @@ func (h *AuthController) ChangePassword(c *fiber.Ctx) error {
 func (h *AuthController) Logout(c *fiber.Ctx) error {
 	c.Cookie(&fiber.Cookie{
 		Name:     "token",
+		Domain:   ".lightmindcreative.my.id",
 		Value:    "",
 		Path:     "/",
 		HTTPOnly: true,
@@ -106,7 +108,7 @@ func (h *AuthController) Logout(c *fiber.Ctx) error {
 	})
 	// Bersihkan cookie legacy yang dulu dibuat dari JavaScript.
 	for _, name := range []string{"user", "petugas", "instansi"} {
-		c.Cookie(&fiber.Cookie{Name: strings.TrimSpace(name), Value: "", Path: "/", MaxAge: -1})
+		c.Cookie(&fiber.Cookie{Name: strings.TrimSpace(name), Value: "", Domain: ".lightmindcreative.my.id", Path: "/", MaxAge: -1})
 	}
 	return helper.Success(c, fiber.StatusOK, "Logout berhasil", fiber.Map{"logged_out": true})
 }

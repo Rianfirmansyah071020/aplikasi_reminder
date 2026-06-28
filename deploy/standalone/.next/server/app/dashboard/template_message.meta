@@ -1,0 +1,18 @@
+{
+  "status": 307,
+  "headers": {
+    "location": "/dashboard/template-messages",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/dashboard/layout,_N_T_/dashboard/template_message/layout,_N_T_/dashboard/template_message/page,_N_T_/dashboard/template_message"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/dashboard/template_message/__PAGE__",
+    "/dashboard/template_message",
+    "/dashboard",
+    "/_index",
+    "/_head"
+  ]
+}

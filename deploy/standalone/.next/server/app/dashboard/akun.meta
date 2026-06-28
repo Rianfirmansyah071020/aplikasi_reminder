@@ -1,0 +1,18 @@
+{
+  "status": 307,
+  "headers": {
+    "location": "/dashboard/petugas",
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/dashboard/layout,_N_T_/dashboard/akun/layout,_N_T_/dashboard/akun/page,_N_T_/dashboard/akun"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/dashboard/akun/__PAGE__",
+    "/dashboard/akun",
+    "/dashboard",
+    "/_index",
+    "/_head"
+  ]
+}

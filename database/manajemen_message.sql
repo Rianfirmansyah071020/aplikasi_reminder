@@ -88,9 +88,9 @@ CREATE TABLE IF NOT EXISTS `app_settings` (
   KEY `idx_app_settings_key` (`setting_key`),
   KEY `idx_app_settings_scope_key_lookup` (`setting_key`,`instansi_id`),
   CONSTRAINT `fk_app_settings_instansi` FOREIGN KEY (`instansi_id`) REFERENCES `instansi` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table manajemen_message.app_settings: ~9 rows (approximately)
+-- Dumping data for table manajemen_message.app_settings: ~10 rows (approximately)
 INSERT INTO `app_settings` (`id`, `instansi_id`, `setting_key`, `setting_value`, `value_text`, `is_encrypted`, `created_at`, `updated_at`) VALUES
 	(1, NULL, 'send_window', '{\n  "start": "06:00",\n  "end": "21:00",\n  "timezone": "Asia/Jakarta"\n}', 'Mengatur window pengiriman worker reminder.', 0, '2026-06-05 14:32:51', '2026-06-06 12:08:13'),
 	(2, NULL, 'rate_limit', '{\n  "whatsapp_per_second": 3,\n  "telegram_per_second": 1,\n  "batch_size": 100\n}', 'Mengatur jumlah pengiriman per detik dan ukuran batch pending reminder.', 0, '2026-06-05 14:32:51', '2026-06-08 09:46:01'),
@@ -100,7 +100,8 @@ INSERT INTO `app_settings` (`id`, `instansi_id`, `setting_key`, `setting_value`,
 	(6, NULL, 'storage', '{"provider": "local", "base_path": "./storage", "public_base_url": "/storage", "max_file_size_mb": 5, "allowed_extensions": [".jpg", ".jpeg", ".png", ".pdf", ".webp"]}', 'Storage upload. Gunakan public_base_url absolut pada production, contoh https://api.domain.com/storage.', 0, '2026-06-05 21:31:19', '2026-06-05 15:22:26'),
 	(7, NULL, 'app_mode', '{"mode": "normal", "message": "Aplikasi sedang maintenance. Silakan coba kembali beberapa saat lagi.", "allow_login": true, "allow_write": true}', 'Mode aplikasi benar-benar diterapkan middleware: normal, maintenance, read_only.', 0, '2026-06-05 21:31:19', '2026-06-05 15:22:26'),
 	(8, NULL, 'app_contact', '{\n  "whatsapp_number": "085364060618",\n  "whatsapp_message": "Halo Admin, saya ingin bertanya tentang langganan aplikasi."\n}', 'Nomor WhatsApp aplikasi, terpisah dari nomor WhatsApp instansi.', 0, '2026-06-05 21:31:19', '2026-06-05 22:30:14'),
-	(9, NULL, 'realtime', '{"enabled":true,"mode":"instant","transport":"sse","debounce_ms":0,"fallback_polling_ms":60000,"coalesce_while_fetching":true,"single_connection_per_tab":true,"preflight_enabled":true,"manual_reconnect":true,"reconnect_min_ms":2000,"reconnect_max_ms":60000}', 'Realtime stream lifecycle fix: SSE tetap terbuka, refresh instant saat event masuk, reconnect manual, fallback polling hanya saat stream putus.', 0, '2026-06-08 10:50:54', '2026-06-08 11:16:48');
+	(9, NULL, 'realtime', '{"enabled":true,"mode":"instant","transport":"sse","debounce_ms":0,"fallback_polling_ms":60000,"coalesce_while_fetching":true,"single_connection_per_tab":true,"preflight_enabled":true,"manual_reconnect":true,"reconnect_min_ms":2000,"reconnect_max_ms":60000}', 'Realtime stream lifecycle fix: SSE tetap terbuka, refresh instant saat event masuk, reconnect manual, fallback polling hanya saat stream putus.', 0, '2026-06-08 10:50:54', '2026-06-08 11:16:48'),
+	(10, NULL, 'message_policy', '{"safe_mode": true, "max_chars": 900, "max_links": 1, "max_repeated_char": 3, "append_opt_out_note": true, "opt_out_text": "Jika pesan ini tidak relevan, balas STOP agar kami dapat meninjau kembali daftar penerima.", "collapse_whitespace": true, "soften_spammy_language": true}', 'Kebijakan format pesan chat massal agar lebih natural dan mengurangi risiko dianggap spam.', 0, '2026-06-08 11:52:00', '2026-06-08 11:52:00');
 
 -- Dumping structure for table manajemen_message.audit_logs
 CREATE TABLE IF NOT EXISTS `audit_logs` (
@@ -121,9 +122,9 @@ CREATE TABLE IF NOT EXISTS `audit_logs` (
   KEY `idx_audit_logs_instansi_created` (`instansi_id`,`created_at`),
   KEY `idx_audit_logs_user_created` (`user_id`,`created_at`),
   KEY `idx_audit_logs_entity` (`entity`,`entity_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=75 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=77 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table manajemen_message.audit_logs: ~70 rows (approximately)
+-- Dumping data for table manajemen_message.audit_logs: ~76 rows (approximately)
 INSERT INTO `audit_logs` (`id`, `instansi_id`, `user_id`, `action`, `entity`, `entity_id`, `old_value`, `new_value`, `ip_address`, `user_agent`, `request_id`, `duration_ms`, `created_at`) VALUES
 	(1, 1, 1, 'put /api/akun/2', 'akun', '2', NULL, NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36', '15ee95a1-ecfb-47b3-91e6-6001a8161794', 29, '2026-06-05 16:37:27'),
 	(2, 1, 1, 'delete /api/contact/5', 'contact', '5', NULL, NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36', '26ee95a1-ecfb-47b3-91e6-6001a8161794', 11, '2026-06-05 16:39:01'),
@@ -198,7 +199,9 @@ INSERT INTO `audit_logs` (`id`, `instansi_id`, `user_id`, `action`, `entity`, `e
 	(71, 1, 1, 'post /api/reminders', 'reminders', '', NULL, NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36', '7dd25ff4-bc24-49ef-ac38-03a6e4ac1261', 33, '2026-06-08 10:51:36'),
 	(72, 1, 1, 'post /api/settings', 'settings', '', NULL, NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36', 'e6d25ff4-bc24-49ef-ac38-03a6e4ac1261', 3, '2026-06-08 10:53:09'),
 	(73, 1, 1, 'post /api/reminders', 'reminders', '', NULL, NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36', '08d35ff4-bc24-49ef-ac38-03a6e4ac1261', 27, '2026-06-08 10:53:27'),
-	(74, 1, 1, 'post /api/reminders', 'reminders', '', NULL, NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36', '587ae8e8-fa76-4472-b447-878e58e754f7', 33, '2026-06-08 11:19:00');
+	(74, 1, 1, 'post /api/reminders', 'reminders', '', NULL, NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36', '587ae8e8-fa76-4472-b447-878e58e754f7', 33, '2026-06-08 11:19:00'),
+	(75, 1, 1, 'post /api/reminders', 'reminders', '', NULL, NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36', '69990bcb-9206-486a-8902-1a8c09eea035', 26, '2026-06-08 11:42:05'),
+	(76, 1, 1, 'post /api/reminders', 'reminders', '', NULL, NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36', '049ec9dc-12fd-4a11-93da-5ce91b5bc9d2', 35, '2026-06-08 12:03:40');
 
 -- Dumping structure for table manajemen_message.contacts
 CREATE TABLE IF NOT EXISTS `contacts` (
@@ -361,11 +364,13 @@ CREATE TABLE IF NOT EXISTS `notification_delivery_logs` (
   KEY `idx_delivery_logs_tenant_channel_status` (`instansi_id`,`channel`,`status`,`created_at`),
   CONSTRAINT `fk_delivery_logs_instansi` FOREIGN KEY (`instansi_id`) REFERENCES `instansi` (`id`),
   CONSTRAINT `fk_delivery_logs_reminder` FOREIGN KEY (`reminder_id`) REFERENCES `reminder` (`id_reminder`)
-) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table manajemen_message.notification_delivery_logs: ~0 rows (approximately)
+-- Dumping data for table manajemen_message.notification_delivery_logs: ~3 rows (approximately)
 INSERT INTO `notification_delivery_logs` (`id`, `reminder_id`, `instansi_id`, `channel`, `target`, `status`, `response_code`, `response_body`, `error_message`, `attempt`, `duration_ms`, `sent_at`, `created_at`, `updated_at`) VALUES
-	(17, 26, 1, 'telegram', '5992219759', 'sent', '200', '{"ok":true,"result":{"message_id":1665,"from":{"id":7718496011,"is_bot":true,"first_name":"inventory","username":"inventory98765bot"},"chat":{"id":5992219759,"first_name":"Rian Firmansyah","last_name":"1306015-RSUD Prof, H, Muhammad Yamin, S. H","username":"rianfirmansyah071020","type":"private"},"date":1780892369,"text":"\\ud83d\\udc64 Rian Firmansyah\\n\\n\\ud83d\\udce2 *Pengingat*\\n\\n\\ud83d\\udc4b Yth. Bapak/Ibu,\\n\\nDengan hormat, kami dari Apotek RSUD Prof. H. Muhammad Yamin, S.H menyampaikan pengingat bahwa Bapak/Ibu memiliki jadwal kontrol ulang pada tanggal yang telah ditentukan. Kami mengharapkan kehadiran Bapak/Ibu tepat waktu sesuai jadwal kontrol agar proses pemantauan dan pemulihan kesehatan dapat berjalan dengan optimal. Terima kasih atas perhatian dan kerja samanya.\\n\\n\\ud83d\\udcc5 Tanggal : 08-06-26\\n\\u23f0 Status  : \\ud83d\\udccd Hari ini\\n\\n\\n\\n\\ud83d\\ude4f Terima kasih atas perhatian Anda.\\n\\n\\ud83c\\udfe2 RSUD Prof M Yamin S.H"}}', '', 1, 876, '2026-06-08 11:19:28', '2026-06-08 11:19:28', '2026-06-08 11:19:28');
+	(17, 26, 1, 'telegram', '5992219759', 'sent', '200', '{"ok":true,"result":{"message_id":1665,"from":{"id":7718496011,"is_bot":true,"first_name":"inventory","username":"inventory98765bot"},"chat":{"id":5992219759,"first_name":"Rian Firmansyah","last_name":"1306015-RSUD Prof, H, Muhammad Yamin, S. H","username":"rianfirmansyah071020","type":"private"},"date":1780892369,"text":"\\ud83d\\udc64 Rian Firmansyah\\n\\n\\ud83d\\udce2 *Pengingat*\\n\\n\\ud83d\\udc4b Yth. Bapak/Ibu,\\n\\nDengan hormat, kami dari Apotek RSUD Prof. H. Muhammad Yamin, S.H menyampaikan pengingat bahwa Bapak/Ibu memiliki jadwal kontrol ulang pada tanggal yang telah ditentukan. Kami mengharapkan kehadiran Bapak/Ibu tepat waktu sesuai jadwal kontrol agar proses pemantauan dan pemulihan kesehatan dapat berjalan dengan optimal. Terima kasih atas perhatian dan kerja samanya.\\n\\n\\ud83d\\udcc5 Tanggal : 08-06-26\\n\\u23f0 Status  : \\ud83d\\udccd Hari ini\\n\\n\\n\\n\\ud83d\\ude4f Terima kasih atas perhatian Anda.\\n\\n\\ud83c\\udfe2 RSUD Prof M Yamin S.H"}}', '', 1, 876, '2026-06-08 11:19:28', '2026-06-08 11:19:28', '2026-06-08 11:19:28'),
+	(18, 27, 1, 'telegram', '5992219759', 'sent', '200', '{"ok":true,"result":{"message_id":1666,"from":{"id":7718496011,"is_bot":true,"first_name":"inventory","username":"inventory98765bot"},"chat":{"id":5992219759,"first_name":"Rian Firmansyah","last_name":"1306015-RSUD Prof, H, Muhammad Yamin, S. H","username":"rianfirmansyah071020","type":"private"},"date":1780893737,"text":"\\ud83d\\udc64 Rian Firmansyah\\n\\n\\ud83d\\udc4b Yth. Bapak/Ibu,\\n\\nDengan hormat, kami dari Apotek RSUD Prof. H. Muhammad Yamin, S.H menyampaikan pengingat bahwa Bapak/Ibu memiliki jadwal kontrol ulang pada tanggal yang telah ditentukan. Kami mengharapkan kehadiran Bapak/Ibu tepat waktu sesuai jadwal kontrol agar proses pemantauan dan pemulihan kesehatan dapat berjalan dengan optimal. Terima kasih atas perhatian dan kerja samanya.\\n\\n\\ud83d\\udcc5 Tanggal : 08-06-26\\n\\u23f0 Status  : \\ud83d\\udccd Hari ini\\n\\n\\n\\n\\ud83d\\ude4f Terima kasih atas perhatian Anda.\\n\\n\\ud83c\\udfe2 RSUD Prof M Yamin S.H"}}', '', 1, 783, '2026-06-08 11:42:16', '2026-06-08 11:42:16', '2026-06-08 11:42:16'),
+	(19, 28, 1, 'telegram', '5992219759', 'sent', '200', '{"ok":true,"result":{"message_id":1667,"from":{"id":7718496011,"is_bot":true,"first_name":"inventory","username":"inventory98765bot"},"chat":{"id":5992219759,"first_name":"Rian Firmansyah","last_name":"1306015-RSUD Prof, H, Muhammad Yamin, S. H","username":"rianfirmansyah071020","type":"private"},"date":1780895031,"text":"Halo Rian Firmansyah,\\n\\nDengan hormat, kami dari Apotek RSUD Prof. H. Muhammad Yamin, S.H menyampaikan pengingat bahwa Bapak/Ibu memiliki jadwal kontrol ulang pada tanggal yang telah ditentukan. Kami mengharapkan kehadiran Bapak/Ibu tepat waktu sesuai jadwal kontrol agar proses pemantauan dan pemulihan kesehatan dapat berjalan dengan optimal. Terima kasih atas perhatian dan kerja samanya.\\n\\nJadwal: 08-06-26\\nStatus: Hari ini\\n\\nTerima kasih,\\nRSUD Prof M Yamin S.H"}}', '', 1, 787, '2026-06-08 12:03:51', '2026-06-08 12:03:51', '2026-06-08 12:03:51');
 
 -- Dumping structure for table manajemen_message.permissions
 CREATE TABLE IF NOT EXISTS `permissions` (
@@ -382,7 +387,7 @@ CREATE TABLE IF NOT EXISTS `permissions` (
   KEY `idx_permissions_module_action` (`module`,`action`)
 ) ENGINE=InnoDB AUTO_INCREMENT=152 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table manajemen_message.permissions: ~95 rows (approximately)
+-- Dumping data for table manajemen_message.permissions: ~85 rows (approximately)
 INSERT INTO `permissions` (`id`, `code`, `name`, `module`, `action`, `description`, `created_at`, `updated_at`) VALUES
 	(1, 'dashboard.view', 'Lihat Dashboard', 'dashboard', 'view', 'Melihat ringkasan dashboard.', '2026-06-05 14:32:12', NULL),
 	(2, 'instansi.list', 'Lihat Daftar Instansi', 'instansi', 'list', 'Melihat daftar instansi.', '2026-06-05 14:32:12', NULL),
@@ -533,11 +538,13 @@ CREATE TABLE IF NOT EXISTS `reminder` (
   CONSTRAINT `fk_reminder_batch` FOREIGN KEY (`batch_id`) REFERENCES `reminder_batches` (`id`) ON DELETE SET NULL,
   CONSTRAINT `reminder_ibfk_1` FOREIGN KEY (`instansi_id`) REFERENCES `instansi` (`id`),
   CONSTRAINT `reminder_ibfk_2` FOREIGN KEY (`id_contact`) REFERENCES `contacts` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=27 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=29 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table manajemen_message.reminder: ~0 rows (approximately)
+-- Dumping data for table manajemen_message.reminder: ~3 rows (approximately)
 INSERT INTO `reminder` (`id_reminder`, `batch_id`, `instansi_id`, `id_contact`, `token_instansi`, `phone`, `chat_id`, `name`, `pesan_reminder`, `waktu_kirim_reminder`, `status_reminder`, `created_at`, `updated_at`) VALUES
-	(26, 17, 1, 2, 'aaUEZYbNhnatSwpDp6RS', '6285364060618', '5992219759', 'Rian Firmansyah', '📢 *Pengingat*\n\n👋 Yth. Bapak/Ibu,\n\nDengan hormat, kami dari Apotek RSUD Prof. H. Muhammad Yamin, S.H menyampaikan pengingat bahwa Bapak/Ibu memiliki jadwal kontrol ulang pada tanggal yang telah ditentukan. Kami mengharapkan kehadiran Bapak/Ibu tepat waktu sesuai jadwal kontrol agar proses pemantauan dan pemulihan kesehatan dapat berjalan dengan optimal. Terima kasih atas perhatian dan kerja samanya.\n\n📅 Tanggal : 08-06-26\n⏰ Status  : 📍 Hari ini\n\n\n\n🙏 Terima kasih atas perhatian Anda.\n\n🏢 RSUD Prof M Yamin S.H\n\n', '2026-06-08 07:00:00', 'send', '2026-06-08 04:19:00', '2026-06-08 04:19:28');
+	(26, 17, 1, 2, 'aaUEZYbNhnatSwpDp6RS', '6285364060618', '5992219759', 'Rian Firmansyah', '📢 *Pengingat*\n\n👋 Yth. Bapak/Ibu,\n\nDengan hormat, kami dari Apotek RSUD Prof. H. Muhammad Yamin, S.H menyampaikan pengingat bahwa Bapak/Ibu memiliki jadwal kontrol ulang pada tanggal yang telah ditentukan. Kami mengharapkan kehadiran Bapak/Ibu tepat waktu sesuai jadwal kontrol agar proses pemantauan dan pemulihan kesehatan dapat berjalan dengan optimal. Terima kasih atas perhatian dan kerja samanya.\n\n📅 Tanggal : 08-06-26\n⏰ Status  : 📍 Hari ini\n\n\n\n🙏 Terima kasih atas perhatian Anda.\n\n🏢 RSUD Prof M Yamin S.H\n\n', '2026-06-08 07:00:00', 'send', '2026-06-08 04:19:00', '2026-06-08 04:19:28'),
+	(27, 18, 1, 2, 'aaUEZYbNhnatSwpDp6RS', '6285364060618', '5992219759', 'Rian Firmansyah', '\n\n👋 Yth. Bapak/Ibu,\n\nDengan hormat, kami dari Apotek RSUD Prof. H. Muhammad Yamin, S.H menyampaikan pengingat bahwa Bapak/Ibu memiliki jadwal kontrol ulang pada tanggal yang telah ditentukan. Kami mengharapkan kehadiran Bapak/Ibu tepat waktu sesuai jadwal kontrol agar proses pemantauan dan pemulihan kesehatan dapat berjalan dengan optimal. Terima kasih atas perhatian dan kerja samanya.\n\n📅 Tanggal : 08-06-26\n⏰ Status  : 📍 Hari ini\n\n\n\n🙏 Terima kasih atas perhatian Anda.\n\n🏢 RSUD Prof M Yamin S.H\n\n', '2026-06-08 07:00:00', 'send', '2026-06-08 04:42:05', '2026-06-08 04:42:16'),
+	(28, 19, 1, 2, 'aaUEZYbNhnatSwpDp6RS', '6285364060618', '5992219759', 'Rian Firmansyah', 'Halo Bapak/Ibu,\n\nDengan hormat, kami dari Apotek RSUD Prof. H. Muhammad Yamin, S.H menyampaikan pengingat bahwa Bapak/Ibu memiliki jadwal kontrol ulang pada tanggal yang telah ditentukan. Kami mengharapkan kehadiran Bapak/Ibu tepat waktu sesuai jadwal kontrol agar proses pemantauan dan pemulihan kesehatan dapat berjalan dengan optimal. Terima kasih atas perhatian dan kerja samanya.\n\nJadwal: 08-06-26\nStatus: Hari ini\n\nTerima kasih,\nRSUD Prof M Yamin S.H', '2026-06-08 07:00:00', 'send', '2026-06-08 05:03:40', '2026-06-08 05:03:51');
 
 -- Dumping structure for table manajemen_message.reminder_batch_contacts
 CREATE TABLE IF NOT EXISTS `reminder_batch_contacts` (
@@ -550,9 +557,11 @@ CREATE TABLE IF NOT EXISTS `reminder_batch_contacts` (
   CONSTRAINT `fk_reminder_batch_contacts_contact` FOREIGN KEY (`contact_id`) REFERENCES `contacts` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table manajemen_message.reminder_batch_contacts: ~0 rows (approximately)
+-- Dumping data for table manajemen_message.reminder_batch_contacts: ~3 rows (approximately)
 INSERT INTO `reminder_batch_contacts` (`batch_id`, `contact_id`, `created_at`) VALUES
-	(17, 2, '2026-06-08 11:19:00');
+	(17, 2, '2026-06-08 11:19:00'),
+	(18, 2, '2026-06-08 11:42:05'),
+	(19, 2, '2026-06-08 12:03:40');
 
 -- Dumping structure for table manajemen_message.reminder_batches
 CREATE TABLE IF NOT EXISTS `reminder_batches` (
@@ -572,11 +581,13 @@ CREATE TABLE IF NOT EXISTS `reminder_batches` (
   KEY `fk_reminder_batches_akun` (`created_by`),
   CONSTRAINT `fk_reminder_batches_akun` FOREIGN KEY (`created_by`) REFERENCES `akun` (`id`) ON DELETE SET NULL,
   CONSTRAINT `fk_reminder_batches_instansi` FOREIGN KEY (`instansi_id`) REFERENCES `instansi` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Dumping data for table manajemen_message.reminder_batches: ~0 rows (approximately)
+-- Dumping data for table manajemen_message.reminder_batches: ~3 rows (approximately)
 INSERT INTO `reminder_batches` (`id`, `instansi_id`, `created_by`, `target_mode`, `contact_count`, `schedule_start`, `repeat_count`, `interval_days`, `status`, `created_at`, `updated_at`) VALUES
-	(17, 1, 1, 'one', 1, '2026-06-08', 1, 1, 'queued', '2026-06-08 11:19:00', NULL);
+	(17, 1, 1, 'one', 1, '2026-06-08', 1, 1, 'queued', '2026-06-08 11:19:00', NULL),
+	(18, 1, 1, 'one', 1, '2026-06-08', 1, 1, 'queued', '2026-06-08 11:42:05', NULL),
+	(19, 1, 1, 'one', 1, '2026-06-08', 1, 1, 'queued', '2026-06-08 12:03:40', NULL);
 
 -- Dumping structure for view manajemen_message.reminders
 -- Creating temporary table to overcome VIEW dependency errors
@@ -947,11 +958,11 @@ CREATE TABLE IF NOT EXISTS `subscription_usages` (
   UNIQUE KEY `uq_subscription_usages_tenant_period` (`instansi_id`,`period_ym`),
   KEY `idx_subscription_usages_period` (`period_ym`),
   CONSTRAINT `fk_subscription_usages_instansi` FOREIGN KEY (`instansi_id`) REFERENCES `instansi` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=35 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=39 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- Dumping data for table manajemen_message.subscription_usages: ~1 rows (approximately)
 INSERT INTO `subscription_usages` (`id`, `instansi_id`, `period_ym`, `contacts_count`, `petugas_count`, `reminders_created`, `messages_sent`, `messages_failed`, `whatsapp_sent`, `whatsapp_failed`, `telegram_sent`, `telegram_failed`, `created_at`, `updated_at`) VALUES
-	(1, 1, '2026-06', 0, 0, 20, 15, 1, 0, 0, 15, 1, '2026-06-05 14:39:16', '2026-06-08 11:19:28'),
+	(1, 1, '2026-06', 0, 0, 22, 17, 1, 0, 0, 17, 1, '2026-06-05 14:39:16', '2026-06-08 12:03:51'),
 	(13, 2, '2026-06', 0, 0, 1, 0, 1, 0, 0, 0, 1, '2026-06-06 12:19:15', '2026-06-06 12:19:19');
 
 -- Dumping structure for table manajemen_message.template_messages
